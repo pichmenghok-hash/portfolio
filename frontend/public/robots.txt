@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://menghok.online/sitemap.xml

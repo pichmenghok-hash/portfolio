@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MenghokDigital.Api.Tests/MenghokDigital.Api.Tests.csproj" />
+  <Project Path="MenghokDigital.Api/MenghokDigital.Api.csproj" />
+</Solution>

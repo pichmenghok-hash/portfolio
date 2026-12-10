@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://menghok-portfolio.web.app/sitemap.xml
