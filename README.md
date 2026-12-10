@@ -75,6 +75,6 @@ The API accepts browser requests from `https://menghok.online` and `https://www.
 ### Website on Cloudflare Pages
 
 1. Create a **Pages** project from this repository.
-2. Root directory: `frontend`. Build command: `npm run build`. Build output directory: `dist/frontend/browser`.
+2. Root directory: `frontend`. Build command: `npm run build`. Build output directory: `dist`.
 3. Add the custom domain `menghok.online` to the Pages project.
 4. Put the API address in `frontend/src/environments/environment.ts` and push. Cloudflare rebuilds the site and the contact form appears.
