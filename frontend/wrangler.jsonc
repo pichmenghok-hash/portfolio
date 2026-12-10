@@ -1,6 +1,6 @@
 // Cloudflare deploy settings: serve the prerendered Angular site as static files.
 {
-  "name": "menghok-digital-web",
+  "name": "menghok-digital",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist/frontend/browser",
