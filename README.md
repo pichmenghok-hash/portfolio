@@ -70,7 +70,7 @@ The website is hosted on Cloudflare and the API on Render. Both build from this 
 4. Add the environment variables `Telegram__BotToken` and `Telegram__ChatId`.
 5. Optional: add the custom domain `api.menghok.online` in Render and point a CNAME record at it in Cloudflare DNS.
 
-The API accepts browser requests from `https://menghok.online` and `https://www.menghok.online` (see `Cors:AllowedOrigins` in `appsettings.json`).
+The API accepts browser requests from `https://menghok.online`, `https://www.menghok.online` and the Cloudflare address `https://menghok-digital-web.pichmenghok1.workers.dev` (see `Cors:AllowedOrigins` in `appsettings.json`).
 
 ### Website on Cloudflare
 
