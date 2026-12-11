@@ -4,7 +4,7 @@ The Menghok Digital website: an Angular front-end and an ASP.NET Core API for th
 
 | Folder | What it is |
 |---|---|
-| `frontend/` | Angular 22 site, prerendered to static HTML and hosted on Cloudflare Pages at https://menghok.online |
+| `frontend/` | Angular 22 site, prerendered to static HTML and hosted on Cloudflare (to be served at https://menghok.online) |
 | `backend/` | .NET 10 API (`MenghokDigital.Api`) with tests (`MenghokDigital.Api.Tests`) |
 | `Developer/Hosting/Portfolio/` | The earlier plain-HTML version, kept for reference |
 
@@ -60,7 +60,7 @@ dotnet test MenghokDigital.slnx
 
 ## Deploy
 
-The website is hosted on Cloudflare Pages and the API on Render. Both build from this GitHub repository.
+The website is hosted on Cloudflare and the API on Render. Both build from this GitHub repository.
 
 ### API on Render
 
@@ -72,9 +72,13 @@ The website is hosted on Cloudflare Pages and the API on Render. Both build from
 
 The API accepts browser requests from `https://menghok.online` and `https://www.menghok.online` (see `Cors:AllowedOrigins` in `appsettings.json`).
 
-### Website on Cloudflare Pages
+### Website on Cloudflare
 
-1. Create a **Pages** project from this repository.
-2. Root directory: `frontend`. Build command: `npm run build`. Build output directory: `dist`.
-3. Add the custom domain `menghok.online` to the Pages project.
-4. Put the API address in `frontend/src/environments/environment.ts` and push. Cloudflare rebuilds the site and the contact form appears.
+The site is a Cloudflare Worker that only serves static files. Its settings are in `frontend/wrangler.jsonc`.
+
+1. In Cloudflare, create a **Worker** from this repository, named `menghok-digital-web` (the `name` in `wrangler.jsonc`).
+2. Root directory: `frontend`. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. Add the custom domain `menghok.online` to the Worker (not done yet: the domain still points at the earlier Firebase site).
+4. The API address is in `frontend/src/environments/environment.ts`. Change it there and push; Cloudflare rebuilds the site.
+
+An address that is not a page gets `frontend/public/404.html` with a 404 status.

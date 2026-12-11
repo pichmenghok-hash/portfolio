@@ -61,8 +61,10 @@ public sealed class TelegramContactNotifier(HttpClient http, IOptions<TelegramOp
 
         try
         {
+            // The leading slash matters: a token looks like "123:ABC", and without the
+            // slash "bot123:ABC/..." is read as an address of its own with "bot123" as the scheme.
             using var response = await http.PostAsJsonAsync(
-                $"bot{_options.BotToken}/sendMessage",
+                $"/bot{_options.BotToken}/sendMessage",
                 new { chat_id = _options.ChatId, text, disable_web_page_preview = true },
                 ct);
             if (response.IsSuccessStatusCode) return true;
